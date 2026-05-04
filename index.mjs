@@ -16,7 +16,7 @@ app.use(session({
    saveUninitialized: false
 }));
 
-//setting up database connection pool, replace values in red
+//setting up database connection pool
 const pool = mysql.createPool({
     host: "wvulqmhjj9tbtc1w.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
     user: "tl4zuu5y81050iso",
