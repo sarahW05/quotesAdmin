@@ -1,0 +1,60 @@
+<%- include('partials/header.ejs') %>
+
+<body>
+   <div class="card shadow p-4">
+      <h1>Update Author</h1>
+
+      <form action="/updateAuthor" method="POST">
+         <input type="hidden" name="authorId" value="<%= authorInfo[0].authorId %>">
+
+         <div class="mb-3">
+            <label class="form-label">First Name</label>
+            <input class="form-control" type="text" name="firstName" value="<%= authorInfo[0].firstName %>">
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" type="text" name="lastName" value="<%= authorInfo[0].lastName %>">
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Date of Birth</label>
+            <input class="form-control" type="date" name="dob" value="<%= authorInfo[0].ISOdob %>">
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Date of Death</label>
+            <input class="form-control" type="date" name="dod" value="<%= authorInfo[0].ISOdod %>">
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Sex</label><br>
+
+            <label>
+               <input type="radio" name="sex" value="F"
+               <%= (authorInfo[0].sex == 'F') ? "checked" : "" %>> F
+            </label>
+
+            <label class="ms-3">
+               <input type="radio" name="sex" value="M"
+               <%= (authorInfo[0].sex == 'M') ? "checked" : "" %>> M
+            </label>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Picture URL</label>
+            <textarea class="form-control" name="portrait"><%= authorInfo[0].portrait %></textarea>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Biography</label>
+            <textarea class="form-control" name="bio"><%= authorInfo[0].biography %></textarea>
+         </div>
+
+         <button class="btn btn-success">Update Author</button>
+      </form>
+   </div>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<%- include('partials/header.ejs') %>
+
+<body>
+   <div class="card shadow p-4">
+      <h1>Add an Author</h1>
+
+      <form action="/addAuthor" method="POST">
+
+         <div class="mb-3">
+            <label class="form-label">First Name</label>
+            <input class="form-control" type="text" name="firstName" required>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" type="text" name="lastName" required>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Date of Birth</label>
+            <input class="form-control" type="date" name="dob">
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Date of Death</label>
+            <input class="form-control" type="date" name="dod">
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Sex</label><br>
+
+            <label>
+               <input type="radio" name="sex" value="F" required> F
+            </label>
+
+            <label class="ms-3">
+               <input type="radio" name="sex" value="M"> M
+            </label>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Picture URL</label>
+            <textarea class="form-control" name="pic"></textarea>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Biography</label>
+            <textarea class="form-control" name="bio"></textarea>
+         </div>
+
+         <button class="btn btn-success">Add Author</button>
+
+      </form>
+   </div>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

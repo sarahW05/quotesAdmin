@@ -1,0 +1,46 @@
+<%- include('partials/header.ejs') %>
+
+<body class="text-center">
+    <h1 class="m-5">Login</h1>
+
+    <% if (errorMsg) { %>
+        <p class="text-danger"><%= errorMsg%></p>
+    <% } %>
+
+    <form action="/login" method="POST">
+        Username: <div class="loginDiv d-inline-block position-relative">
+            <input type="text" name="username" required>
+            <span class="bi bi-person loginIcon"></span>
+        </div>
+        <br><br>
+        Password: <div class="loginDiv d-inline-block position-relative">
+            <input type="password" id="pwd" name="password" required>
+            <span class="bi bi-eye loginIcon" id="eyeIcon"></span>
+        </div>
+        <br><br>
+
+        <button class="btn btn-dark">Login</button>
+    </form>
+    <style>
+        .loginIcon{
+            position: absolute;
+            right: 5px;
+            top:5px;
+            cursor: pointer;
+        }
+    </style>
+    
+    <script>
+        const eyeIcon = document.querySelector("#eyeIcon");
+        const pwd = document.querySelector("#pwd");
+        eyeIcon.addEventListender("click", () => {
+            const isHidden = pwd.type === "password";
+            pwd.type = isHidden ? "text" : "password";
+            eyeIcon.classList.toggle("bi-eye", !isHidden);
+            eyeIcon.classList.toggle("bi-eye-slash", isHidden);
+        });
+    </script>
+
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

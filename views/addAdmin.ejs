@@ -1,0 +1,30 @@
+<%- include('partials/header.ejs') %>
+
+<body>
+   <div class="card shadow p-4">
+      <h1>Add New Admin</h1>
+
+      <% if (errorMsg) { %>
+         <p class="text-danger"><%= errorMsg %></p>
+      <% } %>
+
+      <form action="/addAdmin" method="POST">
+
+         <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input class="form-control" type="text" name="username" required>
+         </div>
+
+         <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" name="password" required>
+         </div>
+
+         <button class="btn btn-dark">Add Admin</button>
+
+      </form>
+   </div>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

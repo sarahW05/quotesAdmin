@@ -1,0 +1,26 @@
+<%- include('partials/header.ejs') %>
+
+<body>
+   <div class="card shadow p-4">
+      <h1>Quotes</h1>
+
+      <% for (let i of quotes) { %>
+         <div class="border-bottom py-2">
+            <% if (isAdmin) { %>
+               <a class="btn btn-sm btn-dark" href="/updateQuote?quoteId=<%= i.quoteId %>">Update</a>
+
+               <a class="btn btn-sm btn-danger"
+                  href="/deleteQuote?quoteId=<%= i.quoteId %>"
+                  onclick="return confirm('Delete this quote?')">
+                  Delete
+               </a>
+            <% } %>
+
+            <span class="ms-2"><%= i.quote %></span>
+         </div>
+      <% } %>
+   </div>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

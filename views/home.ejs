@@ -1,0 +1,22 @@
+<%- include('partials/header.ejs') %>
+
+<body>
+    <div class="d-flex justify-content-center mt-5">
+        <div class="card shadow p-4" style="width: fit-content;">
+           
+           <h1 class="text-center pb-3">Admin Section</h1>
+     
+           <div class="d-flex flex-column gap-3 align-items-center">
+              <a class="btn btn-dark" href="/addAuthor">Add Author</a>
+              <a class="btn btn-dark" href="/addQuote">Add Quote</a>
+              <a class="btn btn-dark" href="/authors">All Authors</a>
+              <a class="btn btn-dark" href="/quotes">All Quotes</a>
+              <a class="btn btn-danger" href="/addAdmin">Add Admin</a>
+           </div>
+     
+        </div>
+     </div>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

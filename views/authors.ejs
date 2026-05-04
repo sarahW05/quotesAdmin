@@ -1,0 +1,26 @@
+<%- include('partials/header.ejs') %>
+
+<body>
+   <div class="card shadow p-4">
+      <h1>All Authors</h1>
+
+      <% for (let i of authors) { %>
+         <div class="border-bottom py-2">
+            <% if (isAdmin) { %>
+               <a class="btn btn-sm btn-dark" href="/updateAuthor?authorId=<%= i.authorId %>">Update</a>
+
+               <a class="btn btn-sm btn-danger"
+                  href="/deleteAuthor?authorId=<%= i.authorId %>"
+                  onclick="return confirm('Delete this author?')">
+                  Delete
+               </a>
+            <% } %>
+
+            <span class="ms-2"><%= i.firstName %> <%= i.lastName %></span>
+         </div>
+      <% } %>
+   </div>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>
